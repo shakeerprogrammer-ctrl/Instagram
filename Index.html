@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Instagram Reel Downloader</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+text-align:center;
+margin-top:120px;
+}
+
+.container{
+background:white;
+width:420px;
+margin:auto;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input{
+width:100%;
+padding:12px;
+font-size:16px;
+margin-bottom:15px;
+}
+
+button{
+padding:12px 20px;
+background:#e1306c;
+border:none;
+color:white;
+font-size:16px;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:#c72c60;
+}
+
+video{
+margin-top:20px;
+width:100%;
+border-radius:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Instagram Reel Downloader</h2>
+
+<input id="reelUrl" placeholder="Paste Instagram Reel Link">
+
+<button onclick="downloadReel()">Download</button>
+
+<div id="loading"></div>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+async function downloadReel(){
+
+let url=document.getElementById("reelUrl").value;
+
+if(!url){
+alert("Paste Instagram link");
+return;
+}
+
+document.getElementById("loading").innerHTML="Downloading...";
+
+try{
+
+let api=`https://igram.world/api/convert?url=${encodeURIComponent(url)}`;
+
+let res=await fetch(api);
+
+let data=await res.json();
+
+document.getElementById("loading").innerHTML="";
+
+document.getElementById("result").innerHTML=`
+
+<video controls>
+<source src="${data.url}" type="video/mp4">
+</video>
+
+<br><br>
+
+<a href="${data.url}" download>
+<button>Download MP4</button>
+</a>
+
+`;
+
+}catch(e){
+
+document.getElementById("loading").innerHTML="Download failed";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
